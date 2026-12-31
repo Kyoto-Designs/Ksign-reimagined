@@ -43,10 +43,10 @@ struct SettingsView: View {
 				
 				Section {
                     NavigationLink(destination: AppIconView()) {
-                        Label(.localized("App Icon"), systemImage: "app.badge")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "app.badge", color: .purple); Text(.localized("App Icon")) }
                     }
 					NavigationLink(destination: AppearanceView()) {
-                        Label(.localized("Appearance"), systemImage: "paintbrush")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "paintbrush.fill", color: .pink); Text(.localized("Appearance")) }
                     }
 				}
                 
@@ -60,7 +60,7 @@ struct SettingsView: View {
                             .foregroundColor(.disabled())
                     }
                     NavigationLink(destination: CertificatesView()) {
-                        Label(.localized("Certificates"), systemImage: "signature")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "signature", color: .blue); Text(.localized("Certificates")) }
                     }
                  
                 } footer: {
@@ -69,19 +69,19 @@ struct SettingsView: View {
 				
 				NBSection(.localized("Features")) {
                     NavigationLink(destination: LogsView(manager: LogsManager.shared)) {
-                        Label(.localized("Logs"), systemImage: "apple.terminal")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "apple.terminal.fill", color: .gray); Text(.localized("Logs")) }
                     }
 					NavigationLink(destination: AppFeaturesView()) {
-                        Label(.localized("App Features"), systemImage: "sparkles")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "sparkles", color: .orange); Text(.localized("App Features")) }
                     }
 					NavigationLink(destination: ConfigurationView()) {
-                        Label(.localized("Signing Options"), systemImage: "gear")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "gearshape.fill", color: .indigo); Text(.localized("Signing Options")) }
                     }
 					NavigationLink(destination: ArchiveView()) {
-                        Label(.localized("Archive & Extraction"), systemImage: "archivebox")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "archivebox.fill", color: .brown); Text(.localized("Archive & Extraction")) }
                     }
 					NavigationLink(destination: InstallationView()) {
-                        Label(.localized("Installation"), systemImage: "server.rack")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "server.rack", color: .teal); Text(.localized("Installation")) }
                     }
 				}
 				
@@ -89,7 +89,7 @@ struct SettingsView: View {
                 
                 Section {
                     NavigationLink(destination: ResetView()) {
-                        Label(.localized("Reset"), systemImage: "trash")
+                        HStack(spacing: 12) { KRSettingsIcon(systemName: "trash.fill", color: .red); Text(.localized("Reset")) }
                     }
                 } footer: {
                     Text("Reset the applications sources, certificates, apps, and general contents.")
@@ -106,7 +106,7 @@ extension SettingsView {
 	private func _feedback() -> some View {
 		Section {
 			NavigationLink(destination: AboutNyaView()) {
-                Label(.localized("About"), systemImage: "info.circle")
+                HStack(spacing: 12) { KRSettingsIcon(systemName: "info.circle.fill", color: .cyan); Text(.localized("About")) }
             }
 			Button(.localized("Telegram Channel"), systemImage: "paperplane.circle") {
 				UIApplication.open("https://t.me/KhoinDNS")

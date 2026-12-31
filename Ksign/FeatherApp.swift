@@ -22,7 +22,9 @@ struct FeatherApp: App {
 
 	var body: some Scene {
 		WindowGroup {
-			VStack {
+			ZStack {
+				KRAuroraBackground()
+				VStack {
                 ExtractHeaderView(extractManager: extractManager)
                     .transition(.move(edge: .top).combined(with: .opacity))
 				DownloadHeaderView(downloadManager: downloadManager)
@@ -31,7 +33,9 @@ struct FeatherApp: App {
 					.environment(\.managedObjectContext, storage.context)
 					.onOpenURL(perform: _handleURL)
 					.transition(.move(edge: .top).combined(with: .opacity))
+				}
 			}
+			.tint(accentColorManager.currentAccentColor)
 			.animation(.smooth, value: downloadManager.manualDownloads.description)
             .animation(.smooth, value: extractManager.extractItems.description)
 			.onReceive(accentColorManager.objectWillChange) { _ in
@@ -39,6 +43,9 @@ struct FeatherApp: App {
 			}
 			.onAppear {
 				accentColorManager.updateGlobalTintColor()
+				// Reimagined: let the aurora show through lists/forms.
+				UITableView.appearance().backgroundColor = .clear
+				UICollectionView.appearance().backgroundColor = .clear
 				if logsManager.isCapturing { logsManager.startCapture() }
 			}
 		}

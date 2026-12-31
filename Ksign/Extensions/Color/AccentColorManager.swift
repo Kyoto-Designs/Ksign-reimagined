@@ -35,17 +35,28 @@ class AccentColorManager: ObservableObject {
     ]
     
     var currentAccentColor: Color {
-        guard _selectedAccentColor < _accentColors.count else {
+        // Ksign Reimagined: preset / custom colour wins over the classic picker.
+        if KRTheme.presetID == 7 { return KRTheme.customColor }
+        if let preset = KRTheme.preset { return preset.accent }
+        guard _selectedAccentColor >= 0, _selectedAccentColor < _accentColors.count else {
             return _accentColors[0].color
         }
         return _accentColors[_selectedAccentColor].color
     }
-    
+
     var currentUIColor: UIColor {
-        guard _selectedAccentColor < _accentColors.count else {
+        if KRTheme.presetID == 7 { return KRTheme.customUIColor }
+        if let preset = KRTheme.preset { return preset.uiAccent }
+        guard _selectedAccentColor >= 0, _selectedAccentColor < _accentColors.count else {
             return _accentColors[0].uiColor
         }
         return _accentColors[_selectedAccentColor].uiColor
+    }
+
+    /// Call after any Reimagined theme change so views + tint refresh.
+    func refreshTheme() {
+        objectWillChange.send()
+        updateGlobalTintColor()
     }
     
     /// Updates the global app tint color

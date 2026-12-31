@@ -7,6 +7,17 @@
 
 Yet another codesigning app, have you ever wondered what if Feather and Esign had a child?
 
+
+## Ksign Reimagined (fork)
+
+A prettier, customizable Ksign — same signing engine, new skin:
+
+- **Theme studio** (Settings → Appearance): live preview, 6 gradient presets (Rosa, Ocean, Sunset, Mint, Violet, Mono), Classic accents, or your own custom colour
+- **Aurora background** that the glass refracts, with intensity slider — or Tinted / Plain
+- **Shape controls**: corner-radius slider + glass cards toggle
+- Settings with iOS-style coloured icon squares, app icons as selectable glass cards, filled tab icons
+- Version 1.7.0. Signing, certificates and installation are unchanged from upstream Ksign/Feather.
+
 ## Why?
 Since Esign is end of service so people been moving to other signing apps, but Esign was a really big part of the community, so with the help of Feather as the base app, I tried to recreate Esign as close as possible so you guys can easier to get familiar and less app switching for smooth sideloading.
 

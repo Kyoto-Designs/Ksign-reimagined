@@ -38,10 +38,15 @@ struct AppIconView: View {
     // MARK: Body
     var body: some View {
         NBList(.localized("App Icon")) {
-            NBSection(.localized("Available Icons")) {
-                ForEach(appIcons, id: \.id) { iconOption in
-                    _iconCell(for: iconOption)
+            Section {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
+                    ForEach(appIcons, id: \.id) { iconOption in
+                        _iconCard(for: iconOption)
+                    }
                 }
+                .padding(.vertical, 6)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
             }
         }
         .onAppear {
@@ -89,6 +94,39 @@ extension AppIconView {
         .buttonStyle(.plain)
     }
     
+    @ViewBuilder
+    private func _iconCard(for iconOption: AppIconOption) -> some View {
+        let isSelected = selectedIcon == iconOption.alternateIconName
+        Button {
+            _changeAppIcon(to: iconOption)
+        } label: {
+            VStack(spacing: 10) {
+                if let image = UIImage(named: iconOption.iconName) ?? UIImage(named: Bundle.main.iconFileName ?? "") {
+                    Image(uiImage: image).appIconStyle(size: 76)
+                } else {
+                    Image("App_Unknown").appIconStyle(size: 76)
+                }
+                VStack(spacing: 1) {
+                    Text(iconOption.title).font(.headline).foregroundColor(.primary)
+                    Text(iconOption.subtitle).font(.caption).foregroundColor(.secondary)
+                }
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(isSelected ? AccentColorManager.shared.currentAccentColor : Color.secondary.opacity(0.5))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 18)
+            .krGlassCard()
+            .overlay {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: KRTheme.cornerRadius, style: .continuous)
+                        .strokeBorder(AccentColorManager.shared.currentAccentColor, lineWidth: 2.5)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isSelected)
+    }
+
     private func _changeAppIcon(to iconOption: AppIconOption) {
         guard selectedIcon != iconOption.alternateIconName else { return }
         

@@ -54,3 +54,5 @@ This project is maintained here, on GitHub. Releases are distributed here, on Gi
 
 Beta build: Actions enabled — pushing to main publishes Ksign.ipa to the beta release.
 <!-- retrigger 2 -->
+
+<!-- retrigger 6: workflow permissions read/write enabled -->
